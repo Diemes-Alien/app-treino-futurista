@@ -1,0 +1,206 @@
+:root {
+    --cor-neon: #39ff14;
+    --cor-fundo: #0a0a0a;
+    --cor-fundo-painel: #1a1a1a;
+    --cor-sombra: rgba(57, 255, 20, 0.5);
+    --cor-texto: #f0f0f0;
+    --cor-perigo: #ff3914;
+    --cor-aviso: #ffae00;
+    --cor-pausa: #14b8ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--cor-fundo);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 25px 25px;
+    color: var(--cor-neon);
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    max-height: 700px;
+    background-color: var(--cor-fundo-painel);
+    border: 2px solid var(--cor-neon);
+    border-radius: 15px;
+    box-shadow: 0 0 25px var(--cor-sombra);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.tela {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.tela.ativa { display: flex; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.titulo-tela {
+    font-size: 1.2rem;
+    text-shadow: 0 0 8px var(--cor-sombra);
+}
+
+.btn {
+    background-color: transparent;
+    border: 2px solid var(--cor-neon);
+    color: var(--cor-neon);
+    padding: 0.8rem 1.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: inset 0 0 8px rgba(57, 255, 20, 0.3);
+}
+
+.btn:hover {
+    background-color: var(--cor-neon);
+    color: var(--cor-fundo);
+    box-shadow: 0 0 20px var(--cor-sombra);
+}
+
+/* --- TELA INICIAL --- */
+#tela-inicial { justify-content: space-between; align-items: center; }
+.menu-hamburguer { width: 30px; height: 22px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+.menu-hamburguer .linha { width: 100%; height: 3px; background-color: var(--cor-neon); border-radius: 2px; transition: all 0.3s; }
+.menu-hamburguer:hover .linha { box-shadow: 0 0 10px var(--cor-sombra); }
+.app-title { font-size: 1.5rem; font-weight: 700; text-shadow: 0 0 10px var(--cor-sombra); }
+.botoes-acao { display: flex; gap: 1rem; margin-top: 2rem; }
+.btn-principal-container { width: 100%; display: flex; justify-content: center; align-items: center; flex-grow: 1; }
+.btn-principal {
+    width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--cor-neon);
+    background: radial-gradient(circle, #222 0%, var(--cor-fundo-painel) 70%);
+    color: var(--cor-texto); font-size: 1.5rem; font-weight: 700; display: flex;
+    justify-content: center; align-items: center; cursor: pointer; position: relative;
+    box-shadow: 0 0 15px var(--cor-sombra), inset 0 0 10px rgba(57, 255, 20, 0.4);
+    animation: pulso 2.5s infinite ease-in-out; transition: all 0.3s ease;
+}
+.btn-principal:hover { transform: scale(1.05); animation-play-state: paused; box-shadow: 0 0 35px var(--cor-sombra), inset 0 0 15px rgba(57, 255, 20, 0.6); }
+@keyframes pulso { 0%, 100% { transform: scale(0.95); } 70% { transform: scale(1); } }
+
+/* --- TELA ADICIONAR / EDITAR TREINO --- */
+#tela-adicionar { 
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-scroll-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 5px 10px 5px 0;
+    margin-right: -10px;
+}
+
+.form-scroll-wrapper::-webkit-scrollbar { width: 5px; }
+.form-scroll-wrapper::-webkit-scrollbar-track { background: var(--cor-fundo); }
+.form-scroll-wrapper::-webkit-scrollbar-thumb { background: var(--cor-neon); border-radius: 5px; }
+
+.form-secao { display: flex; flex-direction: column; gap: 0.8rem; width: 100%; }
+.form-grupo { width: 100%; display: flex; flex-direction: column; gap: 0.5rem; text-align: left; }
+.form-grupo-inline { display: flex; gap: 1rem; }
+.input-futurista {
+    background-color: #111; border: 2px solid var(--cor-neon); border-radius: 5px; color: var(--cor-texto);
+    padding: 0.8rem; font-family: 'Orbitron', sans-serif; font-size: 1rem; width: 100%;
+    box-shadow: inset 0 0 5px rgba(57, 255, 20, 0.2); transition: all 0.3s ease;
+}
+.input-futurista:focus { outline: none; box-shadow: 0 0 10px var(--cor-sombra), inset 0 0 5px rgba(57, 255, 20, 0.2); }
+.input-futurista::placeholder { color: #555; }
+.divisor { width: 100%; border: none; height: 1px; background-color: rgba(57, 255, 20, 0.3); margin: 0.5rem 0; flex-shrink: 0;}
+.subtitulo-form { font-size: 1rem; text-align: center; text-shadow: 0 0 5px var(--cor-sombra); }
+.lista-temp {
+    background-color: #111; border-radius: 5px; padding: 0.5rem;
+    border: 1px solid rgba(57, 255, 20, 0.4); display: flex; flex-direction: column; gap: 0.5rem;
+}
+.item-temp {
+    display: flex; justify-content: space-between; align-items: center; background-color: #222;
+    padding: 0.5rem 0.8rem; border-radius: 4px; font-size: 0.9rem;
+}
+.lista-vazia-mini {
+    font-size: 0.8rem;
+    text-align: center;
+    color: #666;
+    padding: 1rem;
+}
+.item-temp-remover { background: none; border: none; color: var(--cor-perigo); cursor: pointer; font-size: 1.2rem; }
+.btn-add-mini { padding: 0.5rem; font-size: 0.9rem; width: 100%; }
+.btn-confirmar { 
+    width: 100%; 
+    flex-shrink: 0;
+}
+
+/* --- TELA LISTA --- */
+#tela-lista-treinos { gap: 1.5rem; }
+#lista-treinos-container { flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; padding-right: 10px; }
+#lista-treinos-container::-webkit-scrollbar { width: 5px; }
+#lista-treinos-container::-webkit-scrollbar-track { background: var(--cor-fundo); }
+#lista-treinos-container::-webkit-scrollbar-thumb { background: var(--cor-neon); border-radius: 5px; }
+.treino-item { background-color: #222; border-left: 4px solid var(--cor-neon); padding: 1rem; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; animation: slideIn 0.4s ease-out; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+.treino-info h3 { font-size: 1.1rem; color: var(--cor-texto); margin-bottom: 0.5rem; }
+.treino-info p { font-size: 0.8rem; color: var(--cor-neon); }
+.treino-acoes { display: flex; gap: 0.8rem; }
+.icon-btn { background: none; border: none; cursor: pointer; padding: 5px; }
+.icon-btn svg { width: 20px; height: 20px; fill: var(--cor-texto); transition: all 0.3s ease; }
+.icon-btn.apagar:hover svg { fill: var(--cor-perigo); filter: drop-shadow(0 0 5px var(--cor-perigo)); }
+.icon-btn.editar:hover svg { fill: var(--cor-neon); filter: drop-shadow(0 0 5px var(--cor-sombra)); }
+.lista-vazia { text-align: center; margin-top: 4rem; color: #777; }
+
+/* --- TELA DE TREINO (CRONÔMETRO) --- */
+#tela-treino { flex-grow: 1; justify-content: space-between; align-items: center; text-align: center; }
+.treino-title { flex-shrink: 0; }
+.timer-container { position: relative; width: 330px; height: 330px; display: flex; justify-content: center; align-items: center; margin: auto 0; flex-shrink: 0; }
+.progress-ring { position: absolute; top: 0; left: 0; transform: rotate(-90deg); }
+.progress-ring__circle, .progress-ring__bg { fill: transparent; stroke-width: 16px; }
+.progress-ring__bg { stroke: rgba(255, 255, 255, 0.1); }
+.progress-ring__circle { stroke: var(--cor-neon); transition: stroke-dashoffset 1s linear, stroke 0.5s ease; }
+.timer-info { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#status-treino { font-size: 1.3rem; text-transform: uppercase; text-shadow: 0 0 10px var(--cor-sombra); height: 25px; }
+#nome-exercicio-ativo { font-size: 1.5rem; color: var(--cor-texto); font-weight: 700; height: 45px; }
+#timer-display { font-size: 7.5rem; font-weight: 900; line-height: 1; text-shadow: 0 0 20px var(--cor-sombra); animation: neon-flicker 3s infinite alternate; }
+@keyframes neon-flicker { 70% { text-shadow: 0 0 20px var(--cor-sombra); } 100% { text-shadow: 0 0 22px var(--cor-sombra), 0 0 3px white; } }
+#ciclos-info { font-size: 1.2rem; margin-top: 0.8rem; }
+#proximo-info {
+    font-size: 1rem;
+    color: var(--cor-texto);
+    opacity: 0.7;
+    height: 60px;
+    flex-shrink: 0;
+}
+.treino-controles { width: 100%; display: flex; justify-content: center; gap: 1.5rem; flex-shrink: 0; }
+.btn.btn-perigo { border-color: var(--cor-perigo); color: var(--cor-perigo); box-shadow: inset 0 0 8px rgba(255, 57, 20, 0.3); }
+.btn.btn-perigo:hover { background-color: var(--cor-perigo); color: var(--cor-fundo); box-shadow: 0 0 20px var(--cor-perigo); }
+

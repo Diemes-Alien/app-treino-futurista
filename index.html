@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoCore</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Importando uma fonte com tema futurista do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="app-container">
+        <!-- TELA INICIAL -->
+        <div id="tela-inicial" class="tela ativa">
+            <header class="header">
+                <div class="menu-hamburguer">
+                    <div class="linha"></div>
+                    <div class="linha"></div>
+                    <div class="linha"></div>
+                </div>
+                <h1 class="app-title">ChronoCore</h1>
+            </header>
+
+            <div class="botoes-acao">
+                <button id="btn-ir-adicionar" class="btn">Adicionar</button>
+                <button id="btn-ir-lista" class="btn">Treinos</button>
+            </div>
+            
+            <div class="btn-principal-container">
+                <button id="btn-iniciar-treino" class="btn-principal">INICIAR</button>
+            </div>
+        </div>
+
+        <!-- TELA DE ADICIONAR / EDITAR TREINO -->
+        <div id="tela-adicionar" class="tela">
+             <div class="header">
+                <h2 id="titulo-form" class="titulo-tela">Novo Treino</h2>
+                <button id="btn-voltar-da-adicao" class="btn">Voltar</button>
+            </div>
+            
+            <!-- Wrapper para conteúdo rolável -->
+            <div class="form-scroll-wrapper">
+                <div class="form-secao">
+                    <label for="nome-treino">Nome do Treino</label>
+                    <input type="text" id="nome-treino" class="input-futurista" placeholder="Ex: Treino de Perna">
+                    <div class="form-grupo-inline">
+                        <div class="form-grupo">
+                            <label for="ciclos-treino">Ciclos</label>
+                            <input type="number" id="ciclos-treino" class="input-futurista" placeholder="3">
+                        </div>
+                        <div class="form-grupo">
+                            <label for="pausa-ciclo">Pausa (segundos)</label>
+                            <input type="number" id="pausa-ciclo" class="input-futurista" placeholder="60">
+                        </div>
+                    </div>
+                </div>
+            
+                <hr class="divisor">
+            
+                <div class="form-secao">
+                    <h3 class="subtitulo-form">Adicionar Exercícios</h3>
+                    <div class="form-grupo-inline">
+                        <div class="form-grupo">
+                            <label for="nome-exercicio">Exercício</label>
+                            <input type="text" id="nome-exercicio" class="input-futurista" placeholder="Ex: Agachamento">
+                        </div>
+                        <div class="form-grupo">
+                            <label for="tempo-exercicio">Tempo (s)</label>
+                            <input type="number" id="tempo-exercicio" class="input-futurista" placeholder="45">
+                        </div>
+                    </div>
+                    <button id="btn-add-exercicio-lista" class="btn btn-add-mini">Adicionar à lista</button>
+                    <div id="lista-exercicios-temporaria" class="lista-temp">
+                        <!-- Exercícios temporários aqui -->
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-salvar-treino" class="btn btn-confirmar">Salvar Treino</button>
+        </div>
+        
+        <!-- TELA LISTA DE TREINOS -->
+        <div id="tela-lista-treinos" class="tela">
+             <div class="header">
+                <h2 class="titulo-tela">Meus Treinos</h2>
+                <button id="btn-voltar-da-lista" class="btn">Voltar</button>
+            </div>
+            <div id="lista-treinos-container">
+                <!-- Os treinos serão inseridos aqui pelo JavaScript -->
+            </div>
+        </div>
+        
+        <!-- TELA DE TREINO (CRONÔMETRO) -->
+        <div id="tela-treino" class="tela">
+            <h1 class="treino-title app-title">ChronoCore</h1>
+
+            <div class="timer-container">
+                <svg class="progress-ring" width="330" height="330">
+                   <circle class="progress-ring__bg" stroke-width="16" cx="165" cy="165" r="157" />
+                   <circle id="progress-ring-circle" class="progress-ring__circle" stroke-width="16" cx="165" cy="165" r="157" />
+                </svg>
+                <div class="timer-info">
+                    <div id="status-treino">Prepare-se</div>
+                    <div id="nome-exercicio-ativo">Nome do Exercício</div>
+                    <div id="timer-display">5</div>
+                    <div id="ciclos-info">Ciclo 1 / 3</div>
+                </div>
+            </div>
+
+            <div id="proximo-info">A seguir: Agachamento</div>
+
+            <div class="treino-controles">
+                <button id="btn-pausar-retomar" class="btn">Pausar</button>
+                <button id="btn-cancelar-treino" class="btn btn-perigo">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
